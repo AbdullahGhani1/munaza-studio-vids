@@ -100,7 +100,9 @@ def sfx_scratch():  # record-scratch style stop
     d = 0.42; t = tt(d); f = 900 * np.exp(-t * 6) + 120 * np.sin(2 * np.pi * 7 * t)
     return (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.3 + noise(d, 1000, 5000, 0.35)) * np.sin(np.pi * t / d) ** 0.5 * np.exp(-t * 3)
 def sfx_stamp():
-    return sfx_thud() * 0.8 + noise(0.2, 2000, 6000, 0.3) * np.exp(-tt(0.2) * 40)
+    out = sfx_thud() * 0.8
+    out[:int(0.2 * SR)] += noise(0.2, 2000, 6000, 0.3) * np.exp(-tt(0.2) * 40)
+    return out
 def sfx_page():
     return sfx_whoosh(0.3) * 0.7 + noise(0.3, 600, 2500, 0.2) * np.exp(-tt(0.3) * 10)
 def sfx_pen(d=0.5):

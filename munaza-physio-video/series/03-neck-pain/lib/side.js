@@ -115,7 +115,7 @@
 
     // near arm (over the drape)
     const nearT = o.hN || R([90, -110]);
-    const na = ik(shoulder[0], shoulder[1], nearT[0], nearT[1], 150, 142, o.bendN || 1);
+    const na = ik(shoulder[0], shoulder[1], nearT[0], nearT[1], 150, 142, o.bendN || ((o.neckHand || 0) > 0.5 ? -1 : 1));
     s += line([[shoulder[0], shoulder[1]], [na.ex, na.ey], [na.hx, na.hy]], sleeveEdge, 56) + line([[shoulder[0], shoulder[1]], [na.ex, na.ey], [na.hx, na.hy]], sleeve, 49);
     const ang = Math.atan2(na.hy - na.ey, na.hx - na.ex) * 180 / Math.PI - 90;
     s += hand(na.hx, na.hy, L, ang);

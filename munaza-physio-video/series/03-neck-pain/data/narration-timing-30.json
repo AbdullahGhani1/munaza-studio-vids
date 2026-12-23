@@ -1,0 +1,85 @@
+{
+ "voice": "hf_alpha",
+ "words": 73,
+ "voiced_seconds": 26.0,
+ "phrases": [
+  {
+   "scene": "hook",
+   "text": "Quick check.",
+   "start": 0.12,
+   "end": 0.877
+  },
+  {
+   "scene": "hook",
+   "text": "Where's your head right now?",
+   "start": 0.997,
+   "end": 2.465
+  },
+  {
+   "scene": "work",
+   "text": "Craned toward a laptop?",
+   "start": 2.7,
+   "end": 4.359
+  },
+  {
+   "scene": "read",
+   "text": "Bent over a book?",
+   "start": 4.7,
+   "end": 6.083
+  },
+  {
+   "scene": "rest",
+   "text": "Stiff when you lie down?",
+   "start": 6.6,
+   "end": 8.145
+  },
+  {
+   "scene": "pause",
+   "text": "When neck pain keeps pausing your day,",
+   "start": 8.8,
+   "end": 10.809
+  },
+  {
+   "scene": "pause",
+   "text": "it's tempting to want one quick fix.",
+   "start": 10.989,
+   "end": 13.179
+  },
+  {
+   "scene": "story",
+   "text": "But your neck has a story.",
+   "start": 13.4,
+   "end": 15.043
+  },
+  {
+   "scene": "listen",
+   "text": "Munaza Physio Studio starts by listening.",
+   "start": 15.25,
+   "end": 17.864
+  },
+  {
+   "scene": "listen",
+   "text": "Your symptoms. Your routine. Your goals.",
+   "start": 18.084,
+   "end": 20.525
+  },
+  {
+   "scene": "check",
+   "text": "Then a gentle movement check, at your comfort.",
+   "start": 20.65,
+   "end": 23.096
+  },
+  {
+   "scene": "plan",
+   "text": "And a plan that fits your real day.",
+   "start": 23.3,
+   "end": 25.542
+  },
+  {
+   "scene": "cta",
+   "text": "Book your assessment at munazaphysio.studio.",
+   "start": 26.1,
+   "end": 29.708
+  }
+ ]
+}

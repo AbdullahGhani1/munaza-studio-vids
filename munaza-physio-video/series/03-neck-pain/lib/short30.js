@@ -40,8 +40,8 @@
     const kb = easeOut(seg(k, 0.55, 0.95));
     if (kb > 0) s += g(SP.keyboard(0, 0) + SP.mouse(130, 0), `translate(${f(lerp(700, 575, kb))} ${SURF}) `, `opacity="${kb.toFixed(3)}"`);
     // figure
-    const hip = [lerp(362, 330, k), 1200];
-    const lean = lerp(17, -3, k) + (o.leanAdd || 0), neck = lerp(30, 0, k) + (o.neckAdd || 0);
+    const hip = [lerp(345, 330, k), 1200];
+    const lean = lerp(11, -3, k) + (o.leanAdd || 0), neck = lerp(26, 0, k) + (o.neckAdd || 0);
     const J = joints(lean, neck);
     const typing = o.typing ? Math.sin(t * 22) * 5 : 0;
     const badN = [lx - 72 + typing, ly - 14], badF = [lx - 36 - typing, ly - 14];
@@ -49,8 +49,8 @@
     const handK = easeInOut(seg(k, 0.5, 0.9));
     let hN = sub([lerp(badN[0], goodN[0], handK), lerp(badN[1], goodN[1], handK)], hip);
     const hF = sub([lerp(badF[0], goodF[0], handK), lerp(badF[1], goodF[1], handK)], hip);
-    if (nh > 0) hN = [lerp(hN[0], J.neckPt[0], nh), lerp(hN[1], J.neckPt[1], nh)];
-    s += side({ who: 'ayesha', x: hip[0], y: hip[1], lean, neck, hN, hF, t, seed: 2, rim: dark ? 1 : 0,
+    if (nh > 0) hN = [lerp(hN[0], J.neckPt[0] - 34, nh), lerp(hN[1], J.neckPt[1] + 26, nh)];
+    s += side({ who: 'ayesha', x: hip[0], y: hip[1], lean, neck, hN, hF, neckHand: nh, t, seed: 2, rim: dark ? 1 : 0,
       eyes: o.eyes || (k > 0.6 ? 'open' : 'down'), brows: o.brows, mouth: o.mouth || (k > 0.8 ? 'smile' : 'neutral'), knee: [236, -12], ankle: [254, 280] });
     return { s, hip, J, lx, ly };
   }
@@ -62,13 +62,13 @@
     s += SP.bookshelf(640, 470, 360, 1030) + SP.bookshelf(-60, 560, 200, 940);
     s += rect(0, FLOOR, W, H - FLOOR, '#B9AEA6') + rect(0, FLOOR - 2, W, 5, '#A89C93');
     s += SP.armchair(300, FLOOR, 0.84);
-    const hip = [330, 1200], lean = 18 + (o.leanAdd || 0), neck = 34 + (o.neckAdd || 0);
+    const hip = [330, 1200], lean = 13 + (o.leanAdd || 0), neck = 30 + (o.neckAdd || 0);
     const J = joints(lean, neck);
     const page = o.page || 0;
     let hN = [212, -150];
     const hF = [190, -140];
-    if (nh > 0) hN = [lerp(hN[0], J.neckPt[0], nh), lerp(hN[1], J.neckPt[1], nh)];
-    s += side({ who: 'ayesha', x: hip[0], y: hip[1], lean, neck, hN, hF, t, seed: 4,
+    if (nh > 0) hN = [lerp(hN[0], J.neckPt[0] - 34, nh), lerp(hN[1], J.neckPt[1] + 26, nh)];
+    s += side({ who: 'ayesha', x: hip[0], y: hip[1], lean, neck, hN, hF, neckHand: nh, t, seed: 4,
       holdF: (x, y) => SP.book(x + 26, y + 6, 0.85, -32 + page), eyes: o.eyes || 'down', brows: o.brows, mouth: o.mouth, knee: [236, -12], ankle: [254, 280] });
     return { s, hip, J };
   }
@@ -84,8 +84,8 @@
     const sc = 0.85, hip = [560, top - 88 * sc];
     const neck = 26 + (o.neckAdd || 0), J = joints(0, neck);
     let hN = [70, -130];
-    if (nh > 0) hN = [lerp(hN[0], J.neckPt[0], nh), lerp(hN[1], J.neckPt[1], nh)];
-    s += side({ who: 'ayesha', x: hip[0], y: hip[1], s: sc, pose: 'lie', neck, hN, hF: [60, -150], t, seed: 6, rim: 1,
+    if (nh > 0) hN = [lerp(hN[0], J.neckPt[0] - 34, nh), lerp(hN[1], J.neckPt[1] + 26, nh)];
+    s += side({ who: 'ayesha', x: hip[0], y: hip[1], s: sc, pose: 'lie', neck, neckHand: nh, hN, hF: [60, -150], t, seed: 6, rim: 1,
       eyes: o.eyes || 'open', brows: o.brows, mouth: o.mouth });
     // blanket over the legs
     s += path(`M${hip[0] - 30},${top - 40} C${hip[0] + 120},${top - 70} ${hip[0] + 300},${top - 64} ${hip[0] + 420},${top - 30} L${hip[0] + 430},${top + 60} L${hip[0] - 40},${top + 60} Z`, '#3A2F2F', 'stroke="#5A4A4A" stroke-width="3"');
@@ -197,8 +197,8 @@
       const k = seg(t, W30.check + 0.2, W30.check + 0.7);
       s += `<path d="M190,640 A150,150 0 0 1 470,640" fill="none" stroke="${RED}" stroke-width="7" stroke-dasharray="4 16" stroke-linecap="round" opacity="${k}"/>`;
     }
-    const z = inCheck ? kf(t, [[W30.check, 1.28], [W30.check + 2.4, 1.36]]) : kf(lt, [[0, 1.0], [3.6, 1.08]]);
-    const cx = inCheck ? 380 : 545, cy = inCheck ? 900 : 1080;
+    const z = inCheck ? kf(t, [[W30.check, 1.12], [W30.check + 2.4, 1.18]]) : kf(lt, [[0, 1.0], [3.6, 1.08]]);
+    const cx = inCheck ? 470 : 545, cy = inCheck ? 960 : 1080;
     let ui = '';
     ui += chip('Dr. Munaza Ghani', 90, 230, seg(lt, 0.2, 0.6) * (1 - seg(t, W30.check - 0.2, W30.check)), 'dark', 34);
     W30.goals.forEach(([w, t0], i) => {
@@ -221,8 +221,8 @@
     if (g2 > 0) s += circ(hip[0] - 88, hip[1] - 150, 22 * backOut(g2), RED, 'opacity=".9"');
     if (g3 > 0) s += line([[hip[0] + 200, FLOOR + 4], [lerp(hip[0] + 200, hip[0] + 330, g3), FLOOR + 4]], RED, 8);
     ui += chip('Screen at eye level', 420, 560, g1, 'red', 32);
-    ui += chip('Back supported', 90, 1040, g2, 'dark', 32);
-    ui += chip('Feet flat', 560, 1530, g3, 'dark', 32);
+    ui += chip('Back supported', 90, 1180, g2, 'dark', 32);
+    ui += chip('Feet flat', 620, 1290, g3, 'dark', 32);
     const z = kf(lt, [[0, 1.14], [1.4, 1.0], [3.3, 1.03]]);
     return { bg: '#FFFFFF', theme: 'light', svg: cam(s, 545, 1040, z), ui };
   }
